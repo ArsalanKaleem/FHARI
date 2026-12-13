@@ -37,11 +37,19 @@ ap.add_argument("--N", type=int, default=200); ap.add_argument("--Kmax", type=in
 ap.add_argument("--draws", type=int, default=50)
 ap.add_argument("--length-km", type=float, default=None,
                 help="length-weighted budget (prereg sensitivity): greedy by gain per km until sum km <= L")
+# post hoc robustness options (not pre-registered; docs/changes_v2.md). Defaults reproduce the prereg runs.
+ap.add_argument("--a4", default="base", help="facility ensemble under data/a4/ (base, q0x0.5, q0x2)")
+ap.add_argument("--open-districts", default="", help="comma list of districts with no flood closures")
+ap.add_argument("--split", action="store_true",
+                help="also choose ensemble allocations on each half of the draws (ensH1, ensH2)")
 args = ap.parse_args()
 set_seeds(); log_env(__file__)
+OPEN = {d.strip() for d in args.open_districts.split(",") if d.strip()}
 CFG = f"{args.event}_D{args.D}_T{args.T}" + ("_emb" if args.embankment else "") + \
       ("_bridges" if args.close_bridges else "") + f"_N{args.N}_K{args.Kmax}" + \
-      (f"_L{args.length_km:g}" if args.length_km else "")
+      (f"_L{args.length_km:g}" if args.length_km else "") + \
+      (f"_a4{args.a4}" if args.a4 != "base" else "") + ("_open" + "-".join(sorted(OPEN)) if OPEN else "") + \
+      ("_split" if args.split else "")
 OUT = DATA / "a7" / CFG
 OUT.mkdir(parents=True, exist_ok=True)
 OBJ = ["cov60", "cov30", "cov120", "iso", "ph", "eq1", "eq2"]
@@ -51,12 +59,12 @@ DRAWS = [s for s in STATES if s.startswith("d")]
 
 nt = pd.read_parquet(DATA / "a2_normal_times.parquet").set_index(VID)
 popdf = pd.read_parquet(DATA / "village_population_alt.parquet").set_index(VID)
-PL = pd.read_parquet(DATA / "a4/base/placements.parquet")
+PL = pd.read_parquet(DATA / "a4" / args.a4 / "placements.parquet")
 PL = PL[(PL.outcome == "placed") & (PL["draw"] < args.draws)]
 facB = R.load_facilities("B"); facA = R.load_facilities("A")
 
 # province-wide normal r0 times per state, for equity weights (t_med = pop-weighted median)
-a4n = {d: pd.read_parquet(DATA / f"a4/base/draws/draw_{d:03d}.parquet").query("config == 'normal'").set_index(VID)["min_any"]
+a4n = {d: pd.read_parquet(DATA / "a4" / args.a4 / "draws" / f"draw_{d:03d}.parquet").query("config == 'normal'").set_index(VID)["min_any"]
        for d in range(args.draws)}
 tnorm_r0 = {"A": nt["min_any_A"], "B": nt["min_any_B"], **{f"d{d:02d}": a4n[d] for d in range(args.draws)}}
 tmed = {s: wquantile(tnorm_r0[s].fillna(np.inf), popdf.loc[tnorm_r0[s].index, "population"], 0.5) for s in STATES}
@@ -105,6 +113,8 @@ for dname in names:
     D.placed = pp
     closed = E.closed_mask(D, R.closed_edges(dname, host, DATA, args.event, args.D, args.T,
                                              embankment=args.embankment, close_bridges=args.close_bridges))
+    if dname in OPEN:
+        closed[:] = False
     links = E.build_links(D, closed)
     M_open, M_all = E.csr(D, ~closed), E.csr(D, np.ones(len(D.eu), bool))
     vids = D.vid
@@ -251,7 +261,9 @@ else:
     al = []
     for obj in OBJ:
         t0 = time.time()
-        for who, keys in [("A", ["A"]), ("B", ["B"]), ("ens", DRAWS)] + [(f"opt_{s}", [s]) for s in DRAWS]:
+        half = len(DRAWS) // 2
+        split = [("ensH1", DRAWS[:half]), ("ensH2", DRAWS[half:])] if args.split else []
+        for who, keys in [("A", ["A"]), ("B", ["B"]), ("ens", DRAWS)] + split + [(f"opt_{s}", [s]) for s in DRAWS]:
             for rank, lid in enumerate(greedy(keys, obj), start=1):
                 al.append({"objective": obj, "alloc": who, "rank": rank, "link": lid})
         print(f"greedy {obj}: {time.time()-t0:.0f}s", flush=True)
@@ -261,7 +273,7 @@ vals = []
 t0 = time.time()
 for obj in OBJ:
     A_ = AL[AL.objective == obj]
-    for who in ["A", "B", "ens"]:
+    for who in ["A", "B", "ens"] + (["ensH1", "ensH2"] if args.split else []):
         alloc = A_[A_.alloc == who].sort_values("rank")["link"].tolist()
         for s in STATES:
             vals += [{"objective": obj, "alloc": who, "state": s, **r} for r in evaluate(alloc, s)]

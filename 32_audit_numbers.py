@@ -203,6 +203,50 @@ put("a7.regret_A_cov60_K20_pct", N["a7.regret_A_cov60_K20"] * 100, f"a7_{BASE}_r
 put("a7.sens_regret_A_cov60_min_pct", sa.min() * 100, "a7_sensitivity_regret.csv", "{:.0f}")
 put("a7.sens_regret_A_cov60_max_pct", sa.max() * 100, "a7_sensitivity_regret.csv", "{:.0f} %")
 
+# ---- v2 integrity fix 3: H2 ratio ranges with the H2 definition (newly isolated, 1 km rule) over 2 events x 9
+# closure rules; the h2.range_* keys above are A7 K=0 ratios of ALL isolated people (incl. isolated normally)
+_hr = hh[(hh["mask"] == "v1") & (hh.r == 1000) & (hh.scenario == "A")]
+assert len(_hr) == 18
+for met, nm in (("ratio_newly_isolated", "newly_isolated"), ("ratio_added_ph", "added_ph"), ("ratio_cov60_shortfall", "cov60_shortfall")):
+    put(f"h2.rangeH2_{nm}_min", _hr[met].min(), "a2_masks_h1h2.csv", "{:.2f}")
+    put(f"h2.rangeH2_{nm}_max", _hr[met].max(), "a2_masks_h1h2.csv", "{:.2f}")
+# v2 integrity fix 1 (Table 3): coverage- vs isolation-optimised allocations, K = 20, base config
+_al0 = pd.read_parquet(DATA / "a7" / BASE / "allocations.parquet"); _al0 = _al0[_al0["rank"] <= 20]
+_set = lambda o, w: set(_al0[(_al0.objective == o) & (_al0.alloc == w)].link)
+put("a7.cov_iso_links_differ_A", len(_set("cov60", "A") - _set("iso", "A")), f"data/a7/{BASE}/allocations.parquet", "{:.0f}")
+put("a7.cov_iso_links_differ_B", len(_set("cov60", "B") - _set("iso", "B")), f"data/a7/{BASE}/allocations.parquet", "{:.0f}")
+put("a7.cov_iso_links_differ_ens", len(_set("cov60", "ens") - _set("iso", "ens")), f"data/a7/{BASE}/allocations.parquet", "{:.0f}")
+_dr = sorted(_al0[_al0.alloc.str.startswith("opt_")].alloc.unique())
+put("a7.cov_iso_same_opt_draws", sum(_set("cov60", d) == _set("iso", d) for d in _dr), f"data/a7/{BASE}/allocations.parquet", "{:.0f}")
+put("a4.unplaced_per_draw", N["a3.unlocated"] - N["a4.placed_per_draw"], "a3.unlocated - a4.placed_per_draw", "{:,.0f}")
+
+# ---- post hoc robustness (NOT pre-registered; 37_a7_posthoc.py) ------------------------------
+PH = t("a7_posthoc_robustness.csv")
+ph = lambda an, obj, al, c="share_of_achievable": PH[(PH.analysis == an) & (PH.objective == obj) & (PH.alloc == al)][c].iloc[0]
+for tag, an in (("h1", "split: test half 1 (draws 0-24)"), ("h2", "split: test half 2 (draws 25-49)"),
+                ("q05", "no-match odds x0.5"), ("q2", "no-match odds x2"),
+                ("desert", "desert margin open (Khairpur, Sukkur, Ghotki)")):
+    put(f"posthoc.regret_A_cov60_{tag}", ph(an, "cov60", "A"), "a7_posthoc_robustness.csv", "{:.3f}")
+    put(f"posthoc.regret_B_cov60_{tag}", ph(an, "cov60", "B"), "a7_posthoc_robustness.csv", "{:.3f}")
+    put(f"posthoc.regret_A_iso_{tag}", ph(an, "iso", "A"), "a7_posthoc_robustness.csv", "{:.3f}")
+for tag, an in (("h1", "split: test half 1 (draws 0-24)"), ("h2", "split: test half 2 (draws 25-49)")):
+    put(f"posthoc.evpi_oos_cov60_{tag}", ph(an, "cov60", "EVPI_out_of_sample", "abs_mean"), "a7_posthoc_robustness.csv", "{:,.1f}")
+    put(f"posthoc.evpi_ins_cov60_{tag}", ph(an, "cov60", "EVPI_in_sample", "abs_mean"), "a7_posthoc_robustness.csv", "{:,.1f}")
+for tag, an in (("q05", "no-match odds x0.5"), ("q2", "no-match odds x2"), ("desert", "desert margin open (Khairpur, Sukkur, Ghotki)")):
+    put(f"posthoc.evpi_cov60_{tag}", ph(an, "cov60", "EVPI", "abs_mean"), "a7_posthoc_robustness.csv", "{:,.1f}")
+_al = pd.read_parquet(DATA / "a7" / f"{BASE}_split" / "allocations.parquet")
+_al = _al[(_al.objective == "cov60") & (_al["rank"] <= 20)]
+_s = {w: set(_al[_al.alloc == w].link) for w in ("ens", "ensH1", "ensH2")}
+put("posthoc.split_same_links_H1", len(_s["ens"] & _s["ensH1"]), f"data/a7/{BASE}_split/allocations.parquet", "{:.0f}")
+put("posthoc.split_same_links_H2", len(_s["ens"] & _s["ensH2"]), f"data/a7/{BASE}_split/allocations.parquet", "{:.0f}")
+_v = pd.read_parquet(DATA / "a7" / BASE / "values.parquet")
+_v = _v[(_v.objective == "cov60") & (_v.K == 20) & _v.state.str.startswith("d")].pivot(index="state", columns="alloc", values="cov60_dedup")
+put("posthoc.evpi_draws_nonzero", int(((_v["opt"] - _v["ens"]).abs() > 1e-6).sum()), f"data/a7/{BASE}/values.parquet", "{:.0f}")
+_a = pd.read_parquet(DATA / "a7" / BASE / "allocations.parquet")
+_a = _a[(_a.objective == "cov60") & (_a["rank"] <= 20) & _a.alloc.isin(["A", "B", "ens"])]
+put("posthoc.desert_links_in_K20", int(_a.link.str.split("|").str[0].isin(["Khairpur", "Sukkur", "Ghotki"]).sum()),
+    f"data/a7/{BASE}/allocations.parquet", "{:.0f}")
+
 # ---- write --------------------------------------------------------------------------------
 lines = ["Paper A — every number used in the manuscript (regenerate with 32_audit_numbers.py).",
          "Anything in the text not listed here is UNVERIFIED.", ""]

@@ -229,3 +229,48 @@ Anything in the text not listed here is UNVERIFIED.
   a7.regret_A_cov60_K20_pct                                  47 %   <- a7_2022_D3_T0.6_N200_K50_regret.csv
   a7.sens_regret_A_cov60_min_pct                                4   <- a7_sensitivity_regret.csv
   a7.sens_regret_A_cov60_max_pct                             63 %   <- a7_sensitivity_regret.csv
+
+[h2]
+  h2.rangeH2_newly_isolated_min                              1.00   <- a2_masks_h1h2.csv
+  h2.rangeH2_newly_isolated_max                              1.41   <- a2_masks_h1h2.csv
+  h2.rangeH2_added_ph_min                                    1.54   <- a2_masks_h1h2.csv
+  h2.rangeH2_added_ph_max                                    6.65   <- a2_masks_h1h2.csv
+  h2.rangeH2_cov60_shortfall_min                             2.06   <- a2_masks_h1h2.csv
+  h2.rangeH2_cov60_shortfall_max                            46.50   <- a2_masks_h1h2.csv
+
+[a7]
+  a7.cov_iso_links_differ_A                                     8   <- data/a7/2022_D3_T0.6_N200_K50/allocations.parquet
+  a7.cov_iso_links_differ_B                                     0   <- data/a7/2022_D3_T0.6_N200_K50/allocations.parquet
+  a7.cov_iso_links_differ_ens                                   0   <- data/a7/2022_D3_T0.6_N200_K50/allocations.parquet
+  a7.cov_iso_same_opt_draws                                    50   <- data/a7/2022_D3_T0.6_N200_K50/allocations.parquet
+
+[a4]
+  a4.unplaced_per_draw                                        514   <- a3.unlocated - a4.placed_per_draw
+
+[posthoc]
+  posthoc.regret_A_cov60_h1                                 0.466   <- a7_posthoc_robustness.csv
+  posthoc.regret_B_cov60_h1                                 0.021   <- a7_posthoc_robustness.csv
+  posthoc.regret_A_iso_h1                                   0.088   <- a7_posthoc_robustness.csv
+  posthoc.regret_A_cov60_h2                                 0.472   <- a7_posthoc_robustness.csv
+  posthoc.regret_B_cov60_h2                                 0.020   <- a7_posthoc_robustness.csv
+  posthoc.regret_A_iso_h2                                   0.088   <- a7_posthoc_robustness.csv
+  posthoc.regret_A_cov60_q05                                0.469   <- a7_posthoc_robustness.csv
+  posthoc.regret_B_cov60_q05                                0.020   <- a7_posthoc_robustness.csv
+  posthoc.regret_A_iso_q05                                  0.087   <- a7_posthoc_robustness.csv
+  posthoc.regret_A_cov60_q2                                 0.462   <- a7_posthoc_robustness.csv
+  posthoc.regret_B_cov60_q2                                 0.020   <- a7_posthoc_robustness.csv
+  posthoc.regret_A_iso_q2                                   0.086   <- a7_posthoc_robustness.csv
+  posthoc.regret_A_cov60_desert                             0.469   <- a7_posthoc_robustness.csv
+  posthoc.regret_B_cov60_desert                             0.020   <- a7_posthoc_robustness.csv
+  posthoc.regret_A_iso_desert                               0.088   <- a7_posthoc_robustness.csv
+  posthoc.evpi_oos_cov60_h1                                  49.1   <- a7_posthoc_robustness.csv
+  posthoc.evpi_ins_cov60_h1                                  49.1   <- a7_posthoc_robustness.csv
+  posthoc.evpi_oos_cov60_h2                                   0.0   <- a7_posthoc_robustness.csv
+  posthoc.evpi_ins_cov60_h2                                   0.0   <- a7_posthoc_robustness.csv
+  posthoc.evpi_cov60_q05                                      0.0   <- a7_posthoc_robustness.csv
+  posthoc.evpi_cov60_q2                                       0.0   <- a7_posthoc_robustness.csv
+  posthoc.evpi_cov60_desert                                  24.6   <- a7_posthoc_robustness.csv
+  posthoc.split_same_links_H1                                  20   <- data/a7/2022_D3_T0.6_N200_K50_split/allocations.parquet
+  posthoc.split_same_links_H2                                  20   <- data/a7/2022_D3_T0.6_N200_K50_split/allocations.parquet
+  posthoc.evpi_draws_nonzero                                    1   <- data/a7/2022_D3_T0.6_N200_K50/values.parquet
+  posthoc.desert_links_in_K20                                   0   <- data/a7/2022_D3_T0.6_N200_K50/allocations.parquet

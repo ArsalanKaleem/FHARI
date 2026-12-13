@@ -43,3 +43,8 @@ logs/*
 results/tables/a7_2022_D3_T0.6_N30_K10_*
 logs/34_*
 logs/36_*
+docs/paper_v2/
+38_paper_text_ejg.py
+39_build_ejg_docx.py
+logs/38_*
+logs/39_*

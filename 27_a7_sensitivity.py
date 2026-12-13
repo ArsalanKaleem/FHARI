@@ -19,7 +19,10 @@ from _common import DATA, TABLES, PAPER, SEED, log_env
 
 log_env(__file__)
 rng = np.random.default_rng(SEED)
-cfgs = sorted(p.name for p in (DATA / "a7").iterdir() if (p / "values.parquet").exists() and "_N30_" not in p.name)
+# post hoc robustness configs (_split, _a4*, _open*) are summarised by 37_a7_posthoc.py, not here
+POSTHOC = ("_split", "_a4", "_open")
+cfgs = sorted(p.name for p in (DATA / "a7").iterdir() if (p / "values.parquet").exists() and "_N30_" not in p.name
+              and not any(s in p.name for s in POSTHOC))
 rows, h2 = [], []
 for cfg in cfgs:
     V = pd.read_parquet(DATA / "a7" / cfg / "values.parquet")

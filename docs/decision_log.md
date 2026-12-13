@@ -534,3 +534,22 @@ exposure-based scenarios. Tables: `results/tables/a2_2x2_by_threshold.csv`, `a2_
   markers in addition to colour).
 - Placeholders left for the researcher: title choice (working title 2 used), author names/affiliations/ORCID,
   Funding, Competing interests, Author contributions, Zenodo DOI, and confirmation of the drafted AI-use statement.
+
+## 2026-10-23 - Post hoc robustness of the H5 headline (NOT pre-registered)
+
+All four analyses below are post hoc, were not in `prereg_A7_2026-10-20.md`, and are listed as deviations in
+`docs/changes_v2.md`. Code: new opt-in flags in `25_a7_run.py` (`--split`, `--a4`, `--open-districts`; defaults
+reproduce the pre-registered runs), `37_a7_posthoc.py` -> `results/tables/a7_posthoc_robustness.csv`; audit keys
+`posthoc.*`. Base closure rule (2022, D3, T0.6, N200, K = 20). `27_a7_sensitivity.py` now excludes these configs,
+so the pre-registered sensitivity range is unchanged (table verified identical). First attempts of three runs
+failed with GEOS "bad allocation" (memory, as before); reruns alone succeeded.
+- **Split-sample (draws 0-24 vs 25-49).** Regret of x_A 0.466 / 0.472, x_B 0.021 / 0.020, isolation objective
+  0.088 / 0.088. The ensemble allocation chosen on either half is the same 20 links as the full-ensemble
+  allocation, so out-of-sample EVPI equals in-sample EVPI (49.1 and 0.0 people). The base EVPI (24.6) comes from a
+  single draw (d14, 1,228 people); the 0 to 73.7 interval reflects that.
+- **No-match odds x0.5 / x2 (30 draws each).** Regret of x_A 0.469 / 0.462, x_B 0.020 / 0.020, isolation 0.087 /
+  0.086; EVPI 0 in both (no draw's greedy optimum beats the ensemble allocation).
+- **Desert margin open (no closures in Khairpur, Sukkur, Ghotki).** Results identical to base (0.469, 0.020,
+  0.088, EVPI 24.6). Verified the override worked (0 closed edges, 0 links in those districts); none of the K = 20
+  links chosen by A, B or the ensemble lies in these districts in the base run, so regret cannot change.
+- Verdict: no headline changes. Adversarial ensembles and leave-one-district-out are on hold (researcher, 2026-10-23).

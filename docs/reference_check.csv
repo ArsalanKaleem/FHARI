@@ -1,0 +1,27 @@
+reference,claim in manuscript,source text location,verified,fix
+"Paracha, Aftab & Heyns (2023), World Bank Blogs","Jacobabad: average travel time to a health facility rose by about 10 hours per person after the 2022 floods","Blog text (fetched 2026-10-23): 'In Jacobabad district ... a 10 hour increase in average travel time per person to reach a health facility'",yes,"none; APA blog format with date 2023-11-06"
+"Khan, Lauer & Marwan (2026), Spatial Information Research 34(4):34","only 0.6 % of major road segments unusable; 84.8 % of Sindh facilities inaccessible at 5 km","Abstract on Oxford ORA record (fetched 2026-10-23); full AAM read 2026-10-20",yes,"v1 wording 'most facilities beyond 5 km of a district centre' replaced by the abstract figures"
+"Khan, Lauer & Marwan (2026)","60 % inundation share used for closure rule","AAM methods (read 2026-10-20); abstract 'at least 60% inundation' (2026-10-23)",yes,none
+"Hierink et al. (2022), Communications Medicine 2:117","population products change one-hour coverage by more than 70 % sub-nationally","Abstract via search record and PMC read 2026-10-20; bibliographic data from Crossref 2026-10-23",yes,"article number 117 and full author list added from Crossref"
+"Akhlaghi, Campbell & Demir (2023), arXiv:2302.07983","seven instead of three facilities improved the objective by 28 % on average","arXiv PDF, Table 13 and text: 'improvements in the average Obj ... equal 28%' (extracted 2026-10-23)",yes,"wording 'on average' added"
+"Petricola et al. (2022), Int J Health Geogr 21:14","two methods differed by about 300,000 inhabitants losing access; discrepancy related to incomplete road mapping","PMC9559768 abstract (fetched 2026-10-23): 'differed by about 300,000 inhabitants (~800,000 to ~500,000) losing accessibility'; 'related to the incomplete mapping of road networks'",yes,"sentence reworded to the abstract's terms"
+"Peeta, Salman, Gunnec & Viswanath (2010), Computers & Operations Research 37(10):1708-1719","pre-disaster strengthening of highway links for first responders","Crossref record (2026-10-23); abstract record read 2026-10-22",yes,"AUTHOR ORDER CORRECTED: first author is Peeta (v1 had Salman first); volume, issue and pages added"
+"Kaleem (2026), Int J Adv Res 3(5):1606-1624","facility layers A/B; median 14.27 vs 7.10 min; overstatement 2.01; 17 villages slower under B attributed to non-deterministic OSM retrieval","Published PDF pp. 1606-1624 (read 2026-10-23); DOI from PDF and DataCite",yes,"replaces 'unpublished work by the authors'; DOI 10.5281/zenodo.22828857 added"
+"Snyder & Daskin (2005), Transportation Science 39(3):400-416","reliable facility location treats facilities that fail","Publisher record (2026-10-22)",record,none
+"Cui, Ouyang & Shen (2010), Operations Research 58(4-1):998-1011","reliable facility location with site-specific failures","Publisher record (2026-10-22)",record,none
+"Berman, Krass & Menezes (2009), Decision Sciences 40(4):845-868","value of information about which facilities are working","Publisher record (2026-10-22)",record,none
+"Lim, Bassamboo, Chopra & Daskin (2013), M&SOM 15(2):239-249","cost of misestimating failure probabilities","Publisher record (2026-10-22)",record,none
+"Yun, Wang, Fan & Li (2017), PLoS ONE 12(5):e0177104","listed in Supplementary Table S2 only","PMC full text read 2026-10-22",yes,"supplement reference added"
+"Atkinson (1970), J Econ Theory 2(3):244-263","equity weighting in the spirit of Atkinson","Crossref record 2026-10-23",yes,"DOI added"
+"Boeing (2017), CEUS 65:126-139","OSMnx road download","Crossref record 2026-10-23",yes,none
+"Brown et al. (2022), Scientific Data 9:251","Dynamic World land cover","Crossref record 2026-10-23",yes,"full author list (17) added for APA 7"
+"Farr et al. (2007), Rev Geophys 45(2):RG2004","SRTM terrain","Crossref record 2026-10-23",yes,"full author list (18) added for APA 7"
+"Beven & Kirkby (1979), Hydrol Sci Bull 24(1):43-69","topographic wetness index (supplement)","Crossref record 2026-10-23",yes,"DOI added"
+"Pedregosa et al. (2011), JMLR 12(85):2825-2830","scikit-learn","JMLR page 2026-10-23",yes,"full author list (16) added"
+"Dijkstra (1959), Numer Math 1:269-271","shortest-path search","DOI from v1 (standard citation); not re-fetched",record,none
+"Gorelick et al. (2017), RSE 202:18-27","Google Earth Engine","v1 reference; not re-fetched",record,none
+"Lee (1980), IEEE TPAMI PAMI-2(2):165-168","Lee filter","v1 reference; not re-fetched",record,none
+"Pekel et al. (2016), Nature 540:418-422","Global Surface Water mask","v1 reference; not re-fetched",record,none
+"Tatem (2017), Scientific Data 4:170004","WorldPop","v1 reference; not re-fetched",record,none
+"Yamazaki et al. (2019), WRR 55(6):5053-5073","MERIT Hydro","v1 reference; not re-fetched",record,none
+"Lundberg & Lee (2017), NIPS 30","SHAP values (supplement)","v1 reference; page range removed earlier as unverified",record,none

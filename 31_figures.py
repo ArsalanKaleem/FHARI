@@ -21,7 +21,7 @@ from _common import DATA, TABLES, FIGS, VID, log_env
 log_env(__file__)
 FIGS.mkdir(parents=True, exist_ok=True)
 C = {"A": "#2a78d6", "B": "#eb6834", "ens": "#1baf7a"}
-LAB = {"A": "Open data (A)", "B": "Open data + PPHI (B)", "ens": "Ensemble (truth proxy)"}
+LAB = {"A": "Open data (A)", "B": "Open data + PPHI (B)", "ens": "Facility ensemble (mean)"}
 LS = {"A": ("-", "o"), "B": ("--", "s"), "ens": (":", "^")}     # pattern + colour (accessibility)
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 plt.rcParams.update({"font.size": 9, "font.family": "Arial", "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
@@ -95,7 +95,7 @@ for a, t in (("A", nt.min_any_A), ("B", nt.min_any_B), ("ens", VD.mean_min)):
     t = t.dropna(); w = pop.loc[t.index]; o = np.argsort(t.to_numpy())
     ax.plot(t.to_numpy()[o], np.cumsum(w.to_numpy()[o]) / w.sum(), color=C[a], lw=2, ls=LS[a][0], label=LAB[a])
 ax.set_xlim(0, 120); ax.set_ylim(0, 1)
-ax.set_xlabel("Travel time to nearest facility, normal roads (min)"); ax.set_ylabel("Share of population (RHAI weights)")
+ax.set_xlabel("Travel time to nearest facility, normal roads (min)"); ax.set_ylabel("Share of population (2 km buffer weights)")
 ax.legend(loc="lower right", fontsize=8)
 fig.savefig(FIGS / "fig4_traveltime_curves.png"); plt.close(fig)
 

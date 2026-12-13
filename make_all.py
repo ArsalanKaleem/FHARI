@@ -61,8 +61,14 @@ STEPS = [
     (22, "22_a4_summarize.py", [], ""),
     (24, "24_a7_verify.py", [], ""),
 ] + [(25, "25_a7_run.py", c, "") for c in A7_CONFIGS] + [
+    # post hoc robustness (not pre-registered; docs/changes_v2.md), ~5 min each
+    (25, "25_a7_run.py", ["--split"], ""),
+    (25, "25_a7_run.py", ["--a4", "q0x0.5", "--draws", "30"], ""),
+    (25, "25_a7_run.py", ["--a4", "q0x2", "--draws", "30"], ""),
+    (25, "25_a7_run.py", ["--open-districts", "Khairpur,Sukkur,Ghotki"], ""),
     (26, "26_a7_analysis.py", ["2022_D3_T0.6_N200_K50"], "final"),
     (27, "27_a7_sensitivity.py", [], "final"),
+    (37, "37_a7_posthoc.py", [], "final"),     # before the audit (32 reads its table)
     (28, "28_a6_terrain_download.py", [], "net"),
     (29, "29_a6_segments.py", [], ""),
     (30, "30_a6_model.py", [], ""),
